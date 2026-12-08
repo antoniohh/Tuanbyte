@@ -1,0 +1,117 @@
+---
+import type { VideoRef } from "../types";
+
+interface Props {
+  video: VideoRef;
+  inverted?: boolean;
+}
+
+const { video, inverted = false } = Astro.props;
+---
+
+{
+  video.status === "live" && video.id ? (
+    <div
+      class:list={[
+        "mt-8 flex flex-wrap items-center justify-between gap-4 border-2 px-5 py-4",
+        inverted
+          ? "border-paper/35 bg-paper/5 text-paper"
+          : "canto border-ink bg-paper text-ink",
+      ]}
+    >
+      <div class="flex min-w-0 items-start gap-3.5">
+        <span
+          class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center bg-minium text-paper"
+          aria-hidden="true"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M4 2.5v11l9.5-5.5L4 2.5z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <p
+            class:list={[
+              "font-mono text-[0.6875rem] uppercase tracking-[0.12em]",
+              inverted ? "text-strike" : "text-ink-soft",
+            ]}
+          >
+            Vídeo ya publicado en el canal
+          </p>
+          <a
+            href={`https://www.youtube.com/watch?v=${video.id}`}
+            target="_blank"
+            rel="noopener"
+            class:list={[
+              "mt-1 inline-block font-display text-xl font-bold uppercase tracking-tight transition-colors",
+              inverted
+                ? "text-paper hover:text-strike"
+                : "text-ink hover:text-minium",
+            ]}
+          >
+            {video.title}
+          </a>
+          {video.note && (
+            <p
+              class:list={[
+                "mt-1 text-sm leading-relaxed",
+                inverted ? "text-paper/75" : "text-ink-soft",
+              ]}
+            >
+              {video.note}
+            </p>
+          )}
+        </div>
+      </div>
+      <a
+        href={`https://www.youtube.com/watch?v=${video.id}`}
+        target="_blank"
+        rel="noopener"
+        class="sello shrink-0 border-2 border-ink bg-minium px-4 py-2 font-display text-base font-extrabold uppercase tracking-wide text-paper shadow-[3px_3px_0_0_var(--color-ink)] hover:bg-minium-dark"
+      >
+        Ver en YouTube ↗
+      </a>
+    </div>
+  ) : (
+    <div
+      class:list={[
+        "mt-8 flex flex-wrap items-center justify-between gap-3 border border-dashed px-5 py-3.5",
+        inverted
+          ? "border-paper/30 bg-paper/5 text-paper/80"
+          : "border-ink-line bg-paper-2/60 text-ink-soft",
+      ]}
+    >
+      <div class="min-w-0">
+        <p
+          class:list={[
+            "font-mono text-[0.6875rem] uppercase tracking-[0.12em]",
+            inverted ? "text-strike" : "text-ink-soft",
+          ]}
+        >
+          Vídeo en preparación · próximamente en el canal
+        </p>
+        <p
+          class:list={[
+            "mt-0.5 text-sm leading-relaxed",
+            inverted ? "text-paper/85" : "text-ink/85",
+          ]}
+        >
+          {video.title}
+          {video.note ? ` — ${video.note}` : ""}
+        </p>
+      </div>
+      <a
+        href="https://www.youtube.com/tuanbyte"
+        target="_blank"
+        rel="noopener"
+        class:list={[
+          "shrink-0 font-marker text-lg underline decoration-dotted underline-offset-4 transition-colors",
+          inverted
+            ? "text-strike hover:text-paper"
+            : "text-minium hover:text-minium-dark",
+        ]}
+      >
+        seguir el canal ↗
+      </a>
+    </div>
+  )
+}

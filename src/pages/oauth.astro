@@ -28,11 +28,16 @@
     </style>
   </head>
   <body>
-    <p>Conectando con la aplicación…</p>
+    <p id="msg">Conectando con la aplicación…</p>
     <script is:inline>
       ;(function () {
-        var destino = 'https://localhost:8000/api/oauth/callback'
-        if (window.location.search) destino += window.location.search
+        var params = new URLSearchParams(window.location.search)
+        if (!params.has('code') && !params.has('error') && !params.has('state')) {
+          var el = document.getElementById('msg')
+          if (el) el.textContent = 'Página puente de autenticación local.'
+          return
+        }
+        var destino = 'https://localhost:8000/api/oauth/callback' + window.location.search
         window.location.replace(destino)
       })()
     </script>

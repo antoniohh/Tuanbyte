@@ -1,0 +1,49 @@
+---
+import type { ResourceLink } from "../types";
+
+interface Props {
+  links: ResourceLink[];
+  inverted?: boolean;
+}
+
+const { links, inverted = false } = Astro.props;
+
+const kindLabel: Record<NonNullable<ResourceLink["kind"]>, string> = {
+  web: "web",
+  repo: "repo",
+  docs: "docs",
+};
+---
+
+{
+  links.length > 0 && (
+    <div class="mt-4 flex flex-wrap gap-2">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          target="_blank"
+          rel="noopener"
+          class:list={[
+            "inline-flex items-center gap-2 border px-2.5 py-1 font-mono text-[0.75rem] transition-colors",
+            inverted
+              ? "border-paper/30 bg-paper/5 text-paper hover:border-strike hover:bg-strike/15 hover:text-strike"
+              : "border-ink-line bg-paper text-ink hover:border-ink hover:bg-strike/35 hover:text-minium",
+          ]}
+        >
+          {l.kind && (
+            <span
+              class:list={[
+                "text-[0.625rem] uppercase tracking-[0.1em]",
+                inverted ? "text-paper/55" : "text-ink-soft",
+              ]}
+            >
+              {kindLabel[l.kind]}
+            </span>
+          )}
+          <span>{l.label}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  )
+}

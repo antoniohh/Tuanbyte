@@ -5,9 +5,20 @@ import Footer from "@/components/Footer.astro";
 
 const title = "Especiales · reportajes a fondo de Tuanbyte";
 const description =
-  "Reportajes comparativos de elaboración propia con tablas, fichas y ranking multicriterio: guía de motos de media cilindrada, SUVs híbridos HEV y el taller mínimo viable.";
+  "Reportajes comparativos de elaboración propia con tablas, fichas y ranking multicriterio: entorno del programador web, trilogía de taller mecánico, guía de motos y SUVs híbridos HEV.";
 
 const reportajes = [
+  {
+    href: "/especiales/setup-programador-web/",
+    title: "El entorno del programador web",
+    kicker: "7 capítulos",
+    blurb:
+      "Cómo monto y despliego mis proyectos en Linux y Windows portable C:\\Dev\\: PHP (Symfony y Slim), React, Angular, Astro, Express, GitHub Pages, Oracle Cloud e IA en local con llama.cpp.",
+    img: "/images/especiales/setup-programador-web/portada.jpg",
+    alt: "Puesto de desarrollo web de Tuanbyte sobre papel kraft: teclado mecánico, SSD portátil y tarjeta gráfica",
+    caption: "entorno real · linux, windows portable e ia",
+    tilt: "lg:rotate-[0.6deg]",
+  },
   {
     href: "/especiales/guia-motos/",
     title: "Guía de motos de media cilindrada",
@@ -71,7 +82,7 @@ const jsonLd = [
     "@type": "CollectionPage",
     name: "Especiales",
     description,
-    url: "https://tuanbyte.es/especiales",
+    url: "https://tuanbyte.es/especiales/",
     inLanguage: "es",
     isPartOf: { "@type": "WebSite", name: "Tuanbyte", url: "https://tuanbyte.es/" },
   },

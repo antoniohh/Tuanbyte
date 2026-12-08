@@ -33,10 +33,11 @@ Los documentos que gobiernan el proyecto:
 |---|---|
 | [`PRODUCT.md`](PRODUCT.md) | Verdad de producto: público, propósito, compromisos de marca. |
 | [`DESIGN.md`](DESIGN.md) | Sistema de diseño: tokens, tipografía, leyes de composición. |
+| [`AGENTS.md`](AGENTS.md) | Guía operativa para agentes y contribuidores: comandos, reglas de SEO, enrutado y diseño. |
 | [`docs/plans/web-landing-plan.md`](docs/plans/web-landing-plan.md) | Plan por fases de la web. |
 | [`docs/plans/migracion-especiales.md`](docs/plans/migracion-especiales.md) | Plan para traer los especiales dentro del catálogo. |
 | [`docs/plans/especial-taller-minimo.md`](docs/plans/especial-taller-minimo.md) | Plan de la trilogía del taller en casa (mínimo, maniobra y moderno). |
-| [`docs/plans/proximo-especial-programador-web.md`](docs/plans/proximo-especial-programador-web.md) | Plan del cuarto especial: el entorno del programador web moderno. |
+| [`docs/plans/proximo-especial-programador-web.md`](docs/plans/proximo-especial-programador-web.md) | Documentación del especial «El entorno del programador web» (publicado en v1.7.0). |
 | [`docs/info/despliegue-github-pages.md`](docs/info/despliegue-github-pages.md) | Publicación, dominio y DNS. |
 
 ## 🧱 Arquitectura
@@ -57,9 +58,9 @@ Los documentos que gobiernan el proyecto:
   | Listas de reproducción | Scrape de `/playlists` (≥ 5 vídeos) | — | `src/data/playlists-fallback.json` |
 
 - **Sin backend y sin base de datos.** Todo estático en GitHub Pages. La
-  analítica es **Google Analytics 4** (gtag), cargada solo en producción y
-  sujeta a **Consent Mode v2**: nada se carga hasta que la persona acepta en
-  el aviso de cookies (con su página `/cookies` para revisarlo).
+  analítica es **Google Analytics 4** (gtag), cargada en producción y sujeta a
+  **Consent Mode v2** (bloqueo inicial por defecto en EEE/Reino Unido/Suiza,
+  con página `/cookies/` para revisar o cambiar el permiso).
 
 ## 🗂️ Estructura del proyecto
 
@@ -82,13 +83,17 @@ Los documentos que gobiernan el proyecto:
 │   ├── layouts/BaseLayout.astro   # head, metadatos, fuentes, JSON-LD
 │   ├── lib/                       # videos.ts · playlists.ts (scrape + fallback)
 │   ├── especiales/                # reportajes: shared/ (piezas y Reportaje.astro)
+│   │                              # + setup-programador-web (guía en 7 capítulos + componentes)
 │   │                              # + guia-motos, suvs-hev, taller-minimo, taller-maniobra, taller-moderno
 │   ├── pages/
 │   │   ├── index.astro            # el taller (portada)
-│   │   ├── cookies.astro          # cookies y datos
-│   │   └── especiales/            # índice + guia-motos + suvs-hev + trilogía de taller
+│   │   ├── cookies.astro          # cookies y datos (/cookies/)
+│   │   ├── privacidad.astro       # política de privacidad (/privacidad/)
+│   │   ├── terminos.astro         # términos de uso (/terminos/)
+│   │   ├── oauth.astro            # puente OAuth local (/oauth/, noindex y Disallow)
+│   │   └── especiales/            # índice + setup-programador-web + motos + suvs + trilogía de taller
 │   └── styles/global.css          # tokens @theme, texturas y utilidades
-├── DESIGN.md · PRODUCT.md         # verdad de diseño y de producto
+├── AGENTS.md · DESIGN.md · PRODUCT.md
 ├── CHANGELOG.md · LICENSE         # cambios y licencia
 └── astro.config.mjs · tsconfig.json · package.json
 ```
@@ -110,18 +115,21 @@ commiteado en `src/data/`.
 
 ## 🧭 Especiales (los reportajes)
 
-Los reportajes comparativos viven **dentro del sitio**, no en un subdominio:
-índice editorial en `/especiales` y un reportaje por ruta:
+Los reportajes viven **dentro del sitio**, no en un subdominio: índice editorial
+en `/especiales/` y un especial por ruta (todas las rutas llevan barra final
+`trailingSlash: "always"`):
+- `setup-programador-web`: **El entorno del programador web**, guía práctica en 7 capítulos sobre el entorno real de desarrollo en Linux (Ubuntu, Mint, Zorin OS) y Windows portable `C:\Dev\`, Apache/PHP/MySQL/SQLite, terminales, VS Code, 5 rutas reales de PHP y JavaScript (Symfony, Slim, React, Angular, Astro, Express), despliegue (GitHub Pages con Actions, hosting compartido y VPS) y capítulo propio de Inteligencia Artificial en consola y en local con `llama.cpp`.
 - `guia-motos`: 14 motos de media cilindrada a examen.
 - `suvs-hev`: 8 SUVs híbridos completos (HEV) de segmentos B y C.
 - `taller-minimo`: **El taller mínimo viable (Parte 1)**, qué comprar para empezar el mantenimiento en casa por 100 €.
 - `taller-maniobra`: **Taller de maniobra (Parte 2)**, mecánica avanzada: carraca 1/2", kit de arrastre de moto, extractores mecánicos, dinamométrica doble y el misterio del cuadradillo en pulgadas.
 - `taller-moderno`: **Taller moderno (Parte 3)**, la revolución inalámbrica: llaves de impacto a batería, carracas eléctricas y diagnosis electrónica OBD2 (móvil y escáner multimarca).
 
-Comparten el mismo componente base (`src/especiales/shared/Reportaje.astro`),
-así que cada página es solo configuración y datos. Cada reportaje trae portada,
-veredicto, selector interactivo de rutas de la trilogía, ranking multicriterio,
-una rejilla de fichas desplegables (sin JavaScript) y sus apéndices técnicos.
+Los reportajes comparativos comparten `src/especiales/shared/Reportaje.astro`
+(portada, veredicto, etapas, ranking multicriterio, fichas `<details>` sin JS y
+dossier técnico); la guía técnica `setup-programador-web` reutiliza `Migas` y
+`Portada` con sus propios componentes de bloques copiables (`CodeBlock.astro`),
+enlaces oficiales (`ResourceLinks.astro`) y avisos de vídeo (`VideoSlot.astro`).
 
 ## 🎨 Sistema de diseño y marca
 
@@ -137,8 +145,9 @@ propio escudo (**Barlow 900**) se usa **solo** en el wordmark.
 ## 🚢 Despliegue y dominio
 
 Cada `push` a `main` compila y publica en **GitHub Pages**; además hay un
-**rebuild programado diario** (cron `06:17 UTC`) para que los vídeos y la
-fecha de edición se refresquen solos aunque no se toque el repositorio.
+**rebuild programado diario** (cron `36 0 * * *` UTC en `.github/workflows/deploy.yml`)
+para que los vídeos y la fecha de edición se refresquen solos aunque no se toque
+el repositorio.
 
 El dominio vive así (DNS en Strato, sirviendo GitHub):
 

@@ -5,6 +5,31 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y este proyecto se adhiere a [versionado semántico](https://semver.org/lang/es/).
 
+## [1.7.0] — 2026-12-08
+
+Lanzamiento del especial **«El entorno del programador web» (`/especiales/setup-programador-web/`)**, rediseñado desde cero con el flujo real de trabajo de Tuanbyte, más ajustes técnicos de SEO/Search Console y documentación operativa del repositorio.
+
+### Añadido
+- **Especial «El entorno del programador web» (`/especiales/setup-programador-web/`)**:
+  - Formato de guía técnica práctica en **7 capítulos** con índice navegable (rejilla 2×3 para los capítulos 01–06 + banda destacada para el capítulo 07 de IA), bloques de consola copiables (`CodeBlock.astro`), fichas de enlaces oficiales (`ResourceLinks.astro`) y bloques de vídeo (`VideoSlot.astro`).
+  - **Capítulo 01 (Sistemas operativos):** Ubuntu, Linux Mint y Zorin OS con puesta a punto real, postura sobre macOS y montaje completo del entorno portable en Windows sin WSL dentro de `C:\Dev\` (mapa de carpetas, `PATH` de usuario y scripts `.bat`).
+  - **Capítulo 02 (Servidor y bases de datos):** Apache 2, PHP (y multiversión vía PPA Ondřej Surý), Composer, Symfony CLI, MySQL/MariaDB (servicio o portable bajo demanda) y SQLite.
+  - **Capítulo 03 (La terminal):** terminales nativas de Ubuntu/Mint/Zorin, Ghostty, Warp y Cmder en Windows portable.
+  - **Capítulo 04 (Editor de código):** repaso a otros editores populares y configuración limpia de Visual Studio Code (Linux, modo portable en Windows, extensiones útiles y fuentes Fira Code / Cascadia Code).
+  - **Capítulo 05 (PHP, JS y cinco rutas reales):** Symfony y Slim en PHP; Node.js y npm con cinco rutas probadas — **React + Vite + Tailwind + Lucide**, **Angular + Bootstrap + Bootstrap Icons**, **Astro** (con los proyectos públicos `tuanbyte.es`, `luzextremadura.es`, `gasolinerasextremadura.es`, `embalses.antoniohorrillo.com`, `glucoluna.antoniohorrillo.com` y `antoniohorrillo.com`), **desarrollo combinado React + PHP** (`Asentura`, `Hooper`, `Brody`, `AudiHOY`, compilando en `public/build` desde `composer.json`) y **Full-Stack JS con Express** (`Nexo` en monorepo con `npm workspaces`).
+  - **Capítulo 06 (Despliegue y publicación):** GitHub Pages + GitHub Actions con `cron` y `public/CNAME`, hostings compartidos clásicos (Apache + PHP) y servidores VPS propios como Oracle Cloud Free Tier (con referencia a `TuanSocial`).
+  - **Capítulo 07 (Inteligencia Artificial):** capítulo propio con banda destacada en tinta sobre cómo cambia el oficio, familias de modelos sin casarnos con versiones (Gemini, Claude, OpenAI y modelos chinos como Qwen/DeepSeek), Gemini en consola, Antigravity IDE/CLI, OpenCode e IA local con `llama.cpp` en gráfica de 8 GB (Gemma/Qwen) conectada por HTTP a apps web locales en JS y PHP.
+  - Enlace al vídeo real publicado en el canal (`A7-9jrl--GQ`) y estado limpio *Próximamente* para los vídeos pendientes.
+  - **Fotografía editorial coherente con el catálogo:** 7 fotos cenitales sobre papel kraft (`portada.jpg`, `cap-sistemas.jpg`, `cap-servidor.jpg`, `cap-terminal.jpg`, `cap-editor.jpg`, `cap-stack.jpg`, `cap-despliegue.jpg`, `cap-ia.jpg`) y `og.png` a `1200×630`.
+- **Documentación del repositorio:** creado [`AGENTS.md`](AGENTS.md) con guías operativas y reglas de diseño/SEO, actualizado [`README.md`](README.md), actualizado [`docs/plans/proximo-especial-programador-web.md`](docs/plans/proximo-especial-programador-web.md) y añadido [`docs/info/estado-sesion-2026-12-08.md`](docs/info/estado-sesion-2026-12-08.md).
+
+### Corregido
+- **SEO y redirecciones para Google Search Console:**
+  - Alineada la última URL sin barra final en el JSON-LD de `/especiales/` (`https://tuanbyte.es/especiales/` en `src/pages/especiales/index.astro`).
+  - Añadido `Disallow: /oauth` en `public/robots.txt`.
+  - Protegido `src/pages/oauth.astro` para redirigir a `https://localhost:8000/api/oauth/callback` únicamente cuando llegan parámetros reales de OAuth (`code`, `error` o `state`).
+- **Sitemap y catálogo de Especiales:** incorporada la ruta `/especiales/setup-programador-web/` en `public/sitemap.xml` y su tarjeta actualizada en `src/pages/especiales/index.astro`.
+
 ## [1.6.0] — 2026-11-04
 
 Lanzamiento de la **Trilogía completa de Especiales de Taller** en Tuanbyte:
